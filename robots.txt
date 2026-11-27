@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://easytechinfo.net/sitemap.xml

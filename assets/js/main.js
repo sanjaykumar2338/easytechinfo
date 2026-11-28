@@ -1,5 +1,5 @@
 (() => {
-  const projectEmailHref = 'mailto:sk963070@gmail.com?subject=Project%20enquiry%20for%20EasyTechInfo&amp;body=Hi%20Sanjay%2C%0A%0AI%20would%20like%20to%20discuss%20a%20project.%0A%0AMy%20name%3A%20%0AProject%20details%3A%20%0APreferred%20timeline%3A%20%0A%0AThanks%2C';
+  document.documentElement.classList.add('js');
   const navToggle = document.querySelector('.nav-toggle');
   const navLinks = document.querySelector('.nav-links');
 
@@ -31,6 +31,14 @@
   }
 
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const heroHeading = document.querySelector('.hero h1');
+  if (heroHeading && !reducedMotion) {
+    const startHeroAnimation = () => {
+      window.setTimeout(() => heroHeading.classList.add('hero-loaded'), 350);
+    };
+    if (document.readyState === 'complete') startHeroAnimation();
+    else window.addEventListener('load', startHeroAnimation, { once: true });
+  }
   document.querySelectorAll('.service-grid .card, .portfolio-card, .tech-categories article, .expertise-strip > div, .benefit-grid span').forEach((item) => {
     item.dataset.reveal = '';
   });
@@ -52,10 +60,13 @@
   const filterButtons = [...document.querySelectorAll('.portfolio-filters [data-filter]')];
   const portfolioCards = [...document.querySelectorAll('.portfolio-card[data-categories]')];
   const portfolioCount = document.querySelector('.portfolio-count');
+  const portfolioGrid = document.querySelector('.portfolio-grid');
   filterButtons.forEach((button) => {
     button.addEventListener('click', () => {
       const filter = button.dataset.filter;
+      window.easytechAnalytics?.track('portfolio_filter', { category: filter });
       let visibleCount = 0;
+      portfolioGrid?.classList.toggle('is-filtered', filter !== 'all');
       filterButtons.forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
       portfolioCards.forEach((card) => {
         const visible = filter === 'all' || card.dataset.categories.split(' ').includes(filter);
@@ -72,61 +83,66 @@
 
   document.querySelectorAll('[data-contact-form]').forEach((form) => {
     const status = form.querySelector('.form-status');
-    const endpoint = form.dataset.endpoint || '';
-    const fields = [...form.querySelectorAll('input, select, textarea')];
-
+    const fields = [...form.querySelectorAll('input:not([type="hidden"]):not([name="website"]), select, textarea')];
+    let started = false;
+    form.noValidate = true;
     const showError = (field, message) => {
       field.setAttribute('aria-invalid', message ? 'true' : 'false');
-      const error = form.querySelector(`#${field.id}-error`);
+      const error = document.getElementById(`${field.id}-error`);
       if (error) error.textContent = message;
     };
-
     const validateField = (field) => {
-      let message = '';
       const value = field.value.trim();
+      let message = '';
       if (field.required && !value) message = 'This field is required.';
-      if (!message && field.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) message = 'Enter a valid email address.';
-      if (!message && field.type === 'tel' && value && !/^[+()\d\s-]{7,20}$/.test(value)) message = 'Enter a valid phone number.';
+      else if (field.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) message = 'Enter a valid email address.';
+      else if (field.type === 'tel' && value && !/^[+()\d\s-]{7,30}$/.test(value)) message = 'Enter a valid phone number.';
+      else if (field.name === 'project_description' && value.length < 20) message = 'Please describe your project in at least 20 characters.';
+      else if (field.maxLength > 0 && value.length > field.maxLength) message = `Use ${field.maxLength} characters or fewer.`;
       showError(field, message);
       return !message;
     };
-
-    fields.forEach((field) => field.addEventListener('blur', () => validateField(field)));
-
+    form.addEventListener('focusin', (event) => {
+      if (started || !fields.includes(event.target)) return;
+      started = true;
+      window.easytechAnalytics?.track('form_start', { service_name: form.querySelector('[name="service"]')?.selectedOptions[0]?.textContent || 'Not selected' });
+    });
+    fields.forEach((field) => {
+      field.addEventListener('blur', () => validateField(field));
+      field.addEventListener('input', () => { if (field.getAttribute('aria-invalid') === 'true') validateField(field); });
+    });
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
       status.textContent = '';
-      const valid = fields.filter((field) => !['submit', 'hidden'].includes(field.type)).every(validateField);
+      const valid = fields.map(validateField).every(Boolean);
       if (!valid) {
         status.textContent = 'Please correct the highlighted fields before sending your enquiry.';
         form.querySelector('[aria-invalid="true"]')?.focus();
         return;
       }
-
-      if (!endpoint) {
-        status.innerHTML = `Online form delivery is not configured yet. Please email <a href="${projectEmailHref}">info@easytechinfo.com</a> or contact us on WhatsApp.`;
-        status.focus();
-        return;
-      }
-
       const submitButton = form.querySelector('[type="submit"]');
+      const serviceName = form.querySelector('[name="service"]')?.selectedOptions[0]?.textContent || 'Not selected';
       submitButton.disabled = true;
       submitButton.textContent = 'Sending…';
       try {
-        const response = await fetch(endpoint, {
-          method: 'POST',
-          headers: { Accept: 'application/json' },
-          body: new FormData(form)
-        });
-        if (!response.ok) throw new Error('Submission was not accepted.');
-        status.style.color = '#065f46';
-        status.style.background = '#ecfdf5';
-        status.style.borderColor = '#10b981';
-        status.textContent = 'Thank you. Your project enquiry was received successfully.';
+        const response = await fetch(form.action, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form), credentials: 'same-origin' });
+        const result = await response.json();
+        if (!response.ok || !result.ok) {
+          Object.entries(result.errors || {}).forEach(([name, message]) => {
+            const field = form.elements.namedItem(name);
+            if (field instanceof HTMLElement) showError(field, message);
+          });
+          throw new Error(result.message || 'We could not send your enquiry.');
+        }
+        status.classList.add('is-success');
+        status.textContent = result.message;
         form.reset();
-        window.dataLayer?.push({ event: 'contact_form_submit' });
+        started = false;
+        window.easytechAnalytics?.track('generate_lead', { service_name: serviceName });
       } catch (error) {
-        status.innerHTML = `We could not send your enquiry. Please email <a href="${projectEmailHref}">info@easytechinfo.com</a> or try WhatsApp.`;
+        status.classList.remove('is-success');
+        status.textContent = error.message || 'We could not send your enquiry. Please try again or contact us by email or WhatsApp.';
+        form.querySelector('[aria-invalid="true"]')?.focus();
       } finally {
         submitButton.disabled = false;
         submitButton.textContent = 'Send project enquiry';
@@ -135,17 +151,31 @@
     });
   });
 
-  document.querySelectorAll('[data-track]').forEach((link) => {
-    link.addEventListener('click', () => {
-      window.dataLayer?.push({ event: link.dataset.track, link_url: link.href });
-    });
-  });
-
-  const year = document.querySelector('[data-year]');
-  if (year) year.textContent = String(new Date().getFullYear());
-
   const backToTop = document.querySelector('.back-to-top');
   const siteHeader = document.querySelector('.site-header');
+  document.querySelectorAll('main > section[id]').forEach((section) => {
+    const content = section.querySelector('.container');
+    if (!content) return;
+
+    document.querySelectorAll(`a[href="#${section.id}"]`).forEach((link) => {
+      link.addEventListener('click', (event) => {
+        const bounds = section.getBoundingClientRect();
+        const visibleTop = (siteHeader?.offsetHeight || 0) + 80;
+        if (bounds.top > visibleTop || bounds.bottom <= visibleTop) return;
+
+        event.preventDefault();
+        if (reducedMotion) return;
+        content.classList.remove('section-shake');
+        void content.offsetWidth;
+        content.classList.add('section-shake');
+      });
+    });
+    content.addEventListener('animationend', (event) => {
+      if (event.target === content && event.animationName === 'section-shake') {
+        content.classList.remove('section-shake');
+      }
+    });
+  });
   const progress = document.querySelector('.scroll-progress');
   const sectionLinks = [...document.querySelectorAll('.nav-links a[href^="#"]')]
     .filter((link) => link.getAttribute('href') !== '#contact' || !link.classList.contains('button'));

@@ -1,35 +1,52 @@
 <?php
+// Keep every public homepage URL on the canonical host and path.
+$requestHost = strtolower($_SERVER['HTTP_HOST'] ?? '');
+$requestPath = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH);
+if ($requestHost === 'www.easytechinfo.net' || ($requestHost === 'easytechinfo.net' && $requestPath === '/index.php')) {
+    header('Location: https://easytechinfo.net/', true, 301);
+    exit;
+}
 $cssVersion = filemtime(__DIR__ . '/assets/css/style.css');
 $jsVersion = filemtime(__DIR__ . '/assets/js/main.js');
 $logoVersion = filemtime(__DIR__ . '/assets/images/logo-mark.svg');
+$touchIconVersion = filemtime(__DIR__ . '/assets/images/logo-mark.png');
 $faviconVersion = filemtime(__DIR__ . '/favicon.svg');
+$currentYear = (new DateTimeImmutable('now', new DateTimeZone('Asia/Kolkata')))->format('Y');
 ?>
 <!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>EasyTechInfo | Web, Mobile, SaaS &amp; AI Development Company</title>
-<meta name="description" content="EasyTechInfo provides custom web development, mobile apps, Laravel development, SaaS platforms, Chrome extensions and AI automation services worldwide.">
+<script>document.documentElement.classList.add('js');</script>
+<title>Web, Mobile &amp; AI Development | EasyTechInfo</title>
+<meta name="description" content="Custom web apps, mobile apps, SaaS platforms and AI automation from EasyTechInfo. Work directly with Sanjay Kumar in India, serving businesses worldwide.">
 <meta name="author" content="Sanjay Kumar">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
 <link rel="canonical" href="https://easytechinfo.net/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="EasyTechInfo | Web, Mobile, SaaS &amp; AI Development Company">
-<meta property="og:description" content="Custom web, mobile, SaaS and AI software solutions worldwide.">
+<meta property="og:locale" content="en_IN">
+<meta property="og:title" content="Web, Mobile &amp; AI Development | EasyTechInfo">
+<meta property="og:description" content="Custom web apps, mobile apps, SaaS platforms and AI automation for businesses worldwide.">
 <meta property="og:url" content="https://easytechinfo.net/">
 <meta property="og:site_name" content="EasyTechInfo">
-<meta property="og:image" content="https://easytechinfo.net/assets/images/logo-mark.svg?v=<?= $logoVersion ?>">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="EasyTechInfo | Web, Mobile, SaaS &amp; AI Development">
-<meta name="twitter:description" content="Custom software development and IT consulting by Sanjay Kumar.">
-<meta name="twitter:image" content="https://easytechinfo.net/assets/images/logo-mark.svg?v=<?= $logoVersion ?>">
+<meta property="og:image" content="https://easytechinfo.net/assets/images/social-preview.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="EasyTechInfo — Web, Mobile, SaaS and AI development">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Web, Mobile &amp; AI Development | EasyTechInfo">
+<meta name="twitter:description" content="Custom web apps, mobile apps, SaaS platforms and AI automation for businesses worldwide.">
+<meta name="twitter:image" content="https://easytechinfo.net/assets/images/social-preview.png">
+<meta name="twitter:image:alt" content="EasyTechInfo — Web, Mobile, SaaS and AI development">
 <meta name="theme-color" content="#06111f">
 <link rel="icon" href="favicon.svg?v=<?= $faviconVersion ?>" type="image/svg+xml">
-<link rel="apple-touch-icon" href="assets/images/logo-mark.svg?v=<?= $logoVersion ?>">
+<link rel="apple-touch-icon" href="assets/images/logo-mark.png?v=<?= $touchIconVersion ?>">
 <link rel="manifest" href="site.webmanifest">
 <link rel="stylesheet" href="assets/css/style.css?v=<?= $cssVersion ?>">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://easytechinfo.net/#organization","name":"EasyTechInfo","url":"https://easytechinfo.net/","logo":"https://easytechinfo.net/assets/images/logo-mark.svg","email":"info@easytechinfo.com","telephone":"+91-78149-76130","founder":{"@id":"https://easytechinfo.net/#sanjay-kumar"},"sameAs":["https://www.linkedin.com/in/sanjay-kumar-058b3b185/","https://github.com/sanjaykumar2338"]},{"@type":"Person","@id":"https://easytechinfo.net/#sanjay-kumar","name":"Sanjay Kumar","jobTitle":"Full Stack Software Developer & IT Consultant","worksFor":{"@id":"https://easytechinfo.net/#organization"},"url":"https://easytechinfo.net/#developer","sameAs":["https://www.linkedin.com/in/sanjay-kumar-058b3b185/","https://github.com/sanjaykumar2338"],"knowsAbout":["Laravel","PHP","React","Mobile application development","SaaS development","AI integration","Business automation","REST APIs"]},{"@type":"ProfessionalService","@id":"https://easytechinfo.net/#service","name":"EasyTechInfo","url":"https://easytechinfo.net/","image":"https://easytechinfo.net/assets/images/logo-mark.svg","telephone":"+91-78149-76130","email":"info@easytechinfo.com","areaServed":"Worldwide","address":{"@type":"PostalAddress","addressLocality":"Kangra","addressRegion":"Himachal Pradesh","postalCode":"176208","addressCountry":"IN"},"provider":{"@id":"https://easytechinfo.net/#organization"}},{"@type":"WebSite","@id":"https://easytechinfo.net/#website","url":"https://easytechinfo.net/","name":"EasyTechInfo","description":"Web, mobile, SaaS and AI development services worldwide.","publisher":{"@id":"https://easytechinfo.net/#organization"},"inLanguage":"en-IN"}]}</script>
+<?php require __DIR__ . '/includes/analytics-head.php'; ?>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://easytechinfo.net/#organization","name":"EasyTechInfo","url":"https://easytechinfo.net/","logo":"https://easytechinfo.net/assets/images/logo-mark.png","email":"info@easytechinfo.com","telephone":"+91-78149-76130","founder":{"@id":"https://easytechinfo.net/#sanjay-kumar"},"sameAs":["https://www.linkedin.com/in/sanjay-kumar-058b3b185/","https://github.com/sanjaykumar2338"]},{"@type":"Person","@id":"https://easytechinfo.net/#sanjay-kumar","name":"Sanjay Kumar","jobTitle":"Full Stack Software Developer & IT Consultant","worksFor":{"@id":"https://easytechinfo.net/#organization"},"url":"https://easytechinfo.net/#developer","sameAs":["https://www.linkedin.com/in/sanjay-kumar-058b3b185/","https://github.com/sanjaykumar2338"],"knowsAbout":["Laravel","PHP","React","Mobile application development","SaaS development","AI integration","Business automation","REST APIs"]},{"@type":"ProfessionalService","@id":"https://easytechinfo.net/#service","name":"EasyTechInfo","url":"https://easytechinfo.net/","image":"https://easytechinfo.net/assets/images/logo-mark.svg","telephone":"+91-78149-76130","email":"info@easytechinfo.com","areaServed":"Worldwide","address":{"@type":"PostalAddress","addressLocality":"Kangra","addressRegion":"Himachal Pradesh","postalCode":"176208","addressCountry":"IN"},"provider":{"@id":"https://easytechinfo.net/#organization"}},{"@type":"WebSite","@id":"https://easytechinfo.net/#website","url":"https://easytechinfo.net/","name":"EasyTechInfo","description":"Web, mobile, SaaS and AI development services worldwide.","publisher":{"@id":"https://easytechinfo.net/#organization"},"inLanguage":"en-IN"}]}</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -48,8 +65,11 @@ $faviconVersion = filemtime(__DIR__ . '/favicon.svg');
 <span>
 </span>
 </button>
-<nav>
+<nav aria-label="Primary navigation">
 <ul class="nav-links" id="primary-navigation">
+<li>
+<a href="#home">Home</a>
+</li>
 <li>
 <a href="#about">About</a>
 </li>
@@ -66,7 +86,7 @@ $faviconVersion = filemtime(__DIR__ . '/favicon.svg');
 <a href="#contact">Contact</a>
 </li>
 <li>
-<a class="button button-small" href="#contact">Request a Quote</a>
+<a class="button button-small" href="#contact" data-analytics-event="quote_click">Request a Quote</a>
 </li>
 </ul>
 </nav>
@@ -77,11 +97,10 @@ $faviconVersion = filemtime(__DIR__ . '/favicon.svg');
 <div class="container hero-grid">
 <div class="hero-copy">
 <p class="eyebrow">Full Stack Development · IT Consulting</p>
-<h1>Your technology partner for <span>Web, Mobile &amp; AI.</span>
-</h1>
+<h1><span class="hero-line">Your technology</span> <span class="hero-line">partner for <span class="hero-accent">Web,</span></span> <span class="hero-line"><span class="hero-accent">Mobile &amp; AI.</span></span></h1>
 <p class="lead">We design and develop scalable websites, mobile applications, SaaS platforms and AI-powered business solutions for startups and businesses worldwide.</p>
 <div class="button-row">
-<a class="button" href="#contact">Discuss Your Project</a>
+<a class="button" href="#contact" data-analytics-event="quote_click">Discuss Your Project</a>
 <a class="button button-secondary" href="#services">Explore Our Services</a>
 </div>
 <ul class="trust-line">
@@ -123,39 +142,39 @@ $faviconVersion = filemtime(__DIR__ . '/favicon.svg');
 </div>
 <div class="grid grid-3 service-grid">
 <article class="card">
-<h3>Web Development</h3>
+<h3><a href="#contact" data-analytics-event="service_click">Web Development</a></h3>
 <p>Laravel, PHP, React, JavaScript, business websites, dashboards and optimization.</p>
 </article>
 <article class="card">
-<h3>Mobile Applications</h3>
+<h3><a href="#contact" data-analytics-event="service_click">Mobile Applications</a></h3>
 <p>Android, iOS and Flutter apps, Firebase, payments, notifications and deployment.</p>
 </article>
 <article class="card">
-<h3>SaaS Development</h3>
+<h3><a href="#contact" data-analytics-event="service_click">SaaS Development</a></h3>
 <p>Multi-tenant platforms, subscriptions, roles, billing, analytics and scalable backends.</p>
 </article>
 <article class="card">
-<h3>AI &amp; Automation</h3>
+<h3><a href="#contact" data-analytics-event="service_click">AI &amp; Automation</a></h3>
 <p>OpenAI integrations, assistants, chatbots, transcription, document and workflow automation.</p>
 </article>
 <article class="card">
-<h3>Chrome Extensions &amp; Python</h3>
+<h3><a href="#contact" data-analytics-event="service_click">Chrome Extensions &amp; Python</a></h3>
 <p>Manifest V3 tools, browser automation, Flask, FastAPI, scripts and data processing.</p>
 </article>
 <article class="card">
-<h3>Custom Business Software</h3>
+<h3><a href="#contact" data-analytics-event="service_click">Custom Business Software</a></h3>
 <p>CRM, ERP, portals, inventory, booking, reporting and internal tools.</p>
 </article>
 <article class="card">
-<h3>WordPress &amp; Commerce</h3>
+<h3><a href="#contact" data-analytics-event="service_click">WordPress &amp; Commerce</a></h3>
 <p>WordPress, WooCommerce, Shopify integrations, plugins, payments and memberships.</p>
 </article>
 <article class="card">
-<h3>APIs &amp; Integrations</h3>
+<h3><a href="#contact" data-analytics-event="service_click">APIs &amp; Integrations</a></h3>
 <p>REST APIs, Stripe, Twilio, Google APIs, OAuth, webhooks and gateways.</p>
 </article>
 <article class="card">
-<h3>Cloud, Data &amp; Support</h3>
+<h3><a href="#contact" data-analytics-event="service_click">Cloud, Data &amp; Support</a></h3>
 <p>Linux, Docker, CI/CD, SQL and MongoDB, migrations, consulting and maintenance.</p>
 </article>
 </div>
@@ -184,7 +203,7 @@ $faviconVersion = filemtime(__DIR__ . '/favicon.svg');
 <p>Productivity, developer, image, SEO, calculator, converter and security utilities.</p>
 <b>Laravel · React · Inertia.js · Tailwind · SSR</b>
 <br>
-<a class="text-link" href="https://toolpool.dev">Visit website ↗</a>
+<a class="text-link" href="https://toolpool.dev" data-analytics-event="portfolio_click">Visit website ↗</a>
 </article>
 <article class="portfolio-card" data-categories="ai saas">
 <h3>AI Content Platform</h3>
@@ -209,6 +228,12 @@ $faviconVersion = filemtime(__DIR__ . '/favicon.svg');
 <h3>Compliance Platform</h3>
 <p>Registration, dashboards, WooCommerce, CRM and affiliate workflows.</p>
 </article>
+<aside class="portfolio-cta">
+<p class="eyebrow">Your next project</p>
+<h3>Have a workflow worth improving?</h3>
+<p>Share what your team needs and we’ll help shape a practical way forward.</p>
+<a class="text-link" href="#contact" data-analytics-event="quote_click">Start a conversation <span aria-hidden="true">→</span></a>
+</aside>
 </div>
 </div>
 </section>
@@ -220,24 +245,34 @@ $faviconVersion = filemtime(__DIR__ . '/favicon.svg');
 </div>
 <div class="tech-categories">
 <article>
-<h3>Frontend</h3>
-<p>HTML · CSS · JavaScript · TypeScript · React · Vue · Angular · Tailwind · Bootstrap · Inertia</p>
+<div class="tech-card-heading"><span aria-hidden="true">01</span><h3>Frontend</h3></div>
+<ul class="tech-tags"><li data-icon="R">React</li><li data-icon="TS">TypeScript</li><li data-icon="JS">JavaScript</li><li data-icon="H">HTML &amp; CSS</li></ul>
+<details class="tech-more"><summary>Other tools</summary><ul class="tech-tags"><li data-icon="T">Tailwind</li><li data-icon="V">Vue</li><li data-icon="A">Angular</li><li data-icon="B">Bootstrap</li><li data-icon="I">Inertia</li></ul></details>
 </article>
 <article>
-<h3>Backend</h3>
-<p>PHP · Laravel · CodeIgniter · Node.js · Express · Python · Flask · FastAPI · REST APIs</p>
+<div class="tech-card-heading"><span aria-hidden="true">02</span><h3>Backend</h3></div>
+<ul class="tech-tags"><li data-icon="L">Laravel</li><li data-icon="P">PHP</li><li data-icon="N">Node.js</li><li data-icon="Py">Python</li></ul>
+<details class="tech-more"><summary>Other tools</summary><ul class="tech-tags"><li data-icon="API">REST APIs</li><li data-icon="CI">CodeIgniter</li><li data-icon="Ex">Express</li><li data-icon="F">Flask</li><li data-icon="FA">FastAPI</li></ul></details>
 </article>
 <article>
-<h3>Mobile</h3>
-<p>Flutter · Dart · Kotlin · Java · Swift · SwiftUI · Android SDK · Firebase</p>
+<div class="tech-card-heading"><span aria-hidden="true">03</span><h3>Mobile</h3></div>
+<ul class="tech-tags"><li data-icon="F">Flutter</li><li data-icon="K">Kotlin</li><li data-icon="S">SwiftUI</li><li data-icon="Fb">Firebase</li></ul>
+<details class="tech-more"><summary>Other tools</summary><ul class="tech-tags"><li data-icon="D">Dart</li><li data-icon="J">Java</li><li data-icon="S">Swift</li><li data-icon="A">Android SDK</li></ul></details>
 </article>
 <article>
-<h3>Data &amp; AI</h3>
-<p>MySQL · MariaDB · PostgreSQL · MongoDB · Supabase · OpenAI · Gemini · Automation</p>
+<div class="tech-card-heading"><span aria-hidden="true">04</span><h3>Data &amp; AI</h3></div>
+<ul class="tech-tags"><li data-icon="My">MySQL</li><li data-icon="Pg">PostgreSQL</li><li data-icon="M">MongoDB</li><li data-icon="AI">OpenAI</li></ul>
+<details class="tech-more"><summary>Other tools</summary><ul class="tech-tags"><li data-icon="Ma">MariaDB</li><li data-icon="Su">Supabase</li><li data-icon="G">Gemini</li><li data-icon="Au">Automation</li></ul></details>
 </article>
 <article>
-<h3>Cloud &amp; Commerce</h3>
-<p>AWS · Linux · Docker · Apache · Nginx · GitHub Actions · WordPress · WooCommerce · Shopify · Stripe</p>
+<div class="tech-card-heading"><span aria-hidden="true">05</span><h3>Cloud &amp; Commerce</h3></div>
+<ul class="tech-tags"><li data-icon="A">AWS</li><li data-icon="D">Docker</li><li data-icon="W">WordPress</li><li data-icon="S">Shopify</li></ul>
+<details class="tech-more"><summary>Other tools</summary><ul class="tech-tags"><li data-icon="S">Stripe</li><li data-icon="L">Linux</li><li data-icon="A">Apache</li><li data-icon="N">Nginx</li><li data-icon="GH">GitHub Actions</li><li data-icon="W">WooCommerce</li></ul></details>
+</article>
+<article>
+<div class="tech-card-heading"><span aria-hidden="true">06</span><h3>APIs &amp; Integrations</h3></div>
+<ul class="tech-tags"><li data-icon="API">REST APIs</li><li data-icon="O">OAuth</li><li data-icon="W">Webhooks</li><li data-icon="T">Twilio</li></ul>
+<details class="tech-more"><summary>Other tools</summary><ul class="tech-tags"><li data-icon="G">Google APIs</li><li data-icon="S">Stripe</li><li data-icon="P">Payment gateways</li></ul></details>
 </article>
 </div>
 </div>
@@ -322,7 +357,7 @@ $faviconVersion = filemtime(__DIR__ . '/favicon.svg');
 <p class="eyebrow">Flexible collaboration</p>
 <h3>Engagement models</h3>
 <p>Fixed-price projects, hourly development, dedicated support, maintenance, application improvements and technical consulting.</p>
-<a class="button" href="mailto:sk963070@gmail.com?subject=Project%20enquiry%20for%20EasyTechInfo&amp;body=Hi%20Sanjay%2C%0A%0AI%20would%20like%20to%20discuss%20a%20project.%0A%0AMy%20name%3A%20%0AProject%20details%3A%20%0APreferred%20timeline%3A%20%0A%0AThanks%2C">Email Your Project <span aria-hidden="true">→</span></a>
+<a class="button" href="mailto:sk963070@gmail.com?subject=Project%20enquiry%20for%20EasyTechInfo&amp;body=Hi%20Sanjay%2C%0A%0AI%20would%20like%20to%20discuss%20a%20project.%0A%0AMy%20name%3A%20%0AProject%20details%3A%20%0APreferred%20timeline%3A%20%0A%0AThanks%2C" data-analytics-event="quote_click">Email Your Project <span aria-hidden="true">→</span></a>
 </aside>
 </div>
 </div>
@@ -363,8 +398,8 @@ $faviconVersion = filemtime(__DIR__ . '/favicon.svg');
 </div>
 </div>
 <div class="footer-bottom">
-<p>© <span data-year>2026</span> EasyTechInfo.</p>
-<a href="#home">Back to top ↑</a>
+<p>© <?= $currentYear ?> EasyTechInfo.</p>
+<div class="footer-privacy"><a href="privacy.php">Privacy policy</a><button type="button" data-cookie-settings>Cookie settings</button></div>
 </div>
 </div>
 </footer>
@@ -372,6 +407,7 @@ $faviconVersion = filemtime(__DIR__ . '/favicon.svg');
 <a class="back-to-top" href="#home" aria-label="Back to top" title="Back to top" hidden>
 <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7M12 5v14"/></svg>
 </a>
+<?php require __DIR__ . '/includes/consent-ui.php'; ?>
 <script src="assets/js/main.js?v=<?= $jsVersion ?>" defer></script>
 </body>
 </html>

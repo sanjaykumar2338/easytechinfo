@@ -1,0 +1,112 @@
+{
+  "web-development": {
+    "name": "Web Development", "title": "Custom Web Development Services | EasyTechInfo", "description": "Plan and build fast, maintainable websites, portals and web applications with PHP, Laravel and React. Work directly with EasyTechInfo from scope to launch.",
+    "hero": "Web applications built around the work your business does.", "intro": "A useful website should make the next step obvious for visitors and the daily work easier for your team. We build custom web experiences from a clear scope, with attention to content, accessibility, maintainability and the systems behind the screen.",
+    "capabilities": ["Business websites with clear service and enquiry paths", "Customer portals, dashboards and role-based interfaces", "Laravel and PHP application development", "React interfaces connected to reliable APIs"],
+    "technologies": ["PHP", "Laravel", "React", "JavaScript", "MySQL", "HTML and CSS"],
+    "benefits": ["Give customers a simpler path from discovery to enquiry", "Replace manual handoffs with workflows that fit your team", "Keep the codebase understandable as requirements change"],
+    "process": ["Map the audience, tasks and content before choosing a build approach", "Design page structure and data flows, then develop in reviewable steps", "Test key journeys, accessibility and deployment behavior before handover"],
+    "projects": ["ToolPool.dev — a collection of developer, image, SEO and productivity utilities built with Laravel, React and Inertia.js", "Compliance Platform — registration and dashboards connected to commerce and CRM workflows"],
+    "faqs": [["Can you improve an existing PHP or Laravel site?", "Yes. We can review the current code and prioritize targeted improvements, integrations or a staged rebuild where needed."], ["Will the site be manageable after launch?", "We plan around the people who will maintain it. The right editing workflow depends on the content, hosting and technical requirements."], ["Do you handle both frontend and backend work?", "Yes. Projects can include interface development, application logic, database design and API integration."]],
+    "related": ["saas-development", "api-integration", "wordpress-ecommerce"]
+  },
+  "mobile-app-development": {
+    "name": "Mobile App Development", "title": "Mobile App Development for Android and iOS | EasyTechInfo", "description": "Build Android, iOS and Flutter apps with thoughtful user flows, API connections, notifications and payment integrations. Discuss your mobile product with EasyTechInfo.",
+    "hero": "Mobile apps designed for the moments people actually use them.", "intro": "Mobile products need focused journeys and dependable connections to the services behind them. We help define the first useful release, choose between native and cross-platform approaches, and build features that work with the surrounding business systems.",
+    "capabilities": ["Android and iOS application features", "Flutter interfaces for shared cross-platform delivery", "Authentication, notifications and payment flows", "Camera, upload, media and API-connected workflows"],
+    "technologies": ["Kotlin", "SwiftUI", "Flutter", "Dart", "Firebase", "REST APIs"],
+    "benefits": ["Give customers access to the right task wherever they are", "Connect app activity with the same data used by your team", "Start with a practical release and expand from observed needs"],
+    "process": ["Define core users, devices, permissions and the first-release scope", "Prototype the main flows and confirm backend contracts", "Build, test on relevant devices and prepare release assets"],
+    "projects": ["Mobile Streaming Platform — native streaming, camera, upload and media application work"],
+    "faqs": [["Should I use Flutter or native development?", "The choice depends on platform-specific features, existing code and release priorities. We review those constraints before recommending an approach."], ["Can the app connect to my existing system?", "Yes, where the system provides or can support suitable APIs and authentication."], ["Do you support push notifications and payments?", "Those can be included when they fit the product scope and provider requirements."]],
+    "related": ["api-integration", "custom-software-development", "cloud-devops"]
+  },
+  "saas-development": {
+    "name": "SaaS Development", "title": "Custom SaaS Platform Development | EasyTechInfo", "description": "Design and develop SaaS platforms with accounts, roles, subscriptions, dashboards and scalable backends. Plan a focused first release with EasyTechInfo.",
+    "hero": "A SaaS foundation that supports the product you want to grow.", "intro": "A subscription product is more than its feature list. Accounts, permissions, billing, data boundaries and support workflows need to make sense together. We build these foundations around a clear first release so the product can evolve without avoidable complexity.",
+    "capabilities": ["Multi-tenant accounts and role-based access", "Subscriptions, billing and payment integrations", "Dashboards, reporting and administrative tools", "Application APIs and structured data models"],
+    "technologies": ["Laravel", "React", "Inertia.js", "MySQL", "Stripe", "REST APIs"],
+    "benefits": ["Turn a repeatable service into a usable software product", "Give different users appropriate access to shared workflows", "Make product decisions with clearer operational data"],
+    "process": ["Identify the core customer workflow and product boundaries", "Model accounts, permissions, billing and data before implementation", "Release a focused version, test edge cases and refine from use"],
+    "projects": ["ToolPool.dev — utility platform built with Laravel, React and server-side rendering", "Safety & Incident SaaS — role-based reporting, analytics and subscription workflows"],
+    "faqs": [["Can we start with a minimum viable product?", "Yes. We can separate the essential customer journey from later features and plan a release that can be tested with real users."], ["How are different customers' data separated?", "Tenant boundaries should be designed into authorization and data access from the start. The exact model depends on product requirements."], ["Can subscriptions be added to an existing application?", "Often yes, after reviewing its account model, payment provider and current data flows."]],
+    "related": ["web-development", "api-integration", "cloud-devops"]
+  },
+  "ai-automation": {
+    "name": "AI and Automation", "title": "AI Integration and Workflow Automation | EasyTechInfo", "description": "Add useful AI features and automate document, content and business workflows with careful human review. Explore practical AI integration with EasyTechInfo.",
+    "hero": "Practical AI features for clearly defined work.", "intro": "AI helps most when a task, source of information and review step are explicit. We integrate models into applications and automate repetitive handoffs while keeping people in control of outputs that matter. The first step is to identify where the workflow is slow or inconsistent.",
+    "capabilities": ["AI conversations and assistant interfaces", "Transcription and structured content workflows", "Document extraction and review steps", "Business process automation and API orchestration"],
+    "technologies": ["OpenAI APIs", "Python", "Laravel", "React", "REST APIs", "MySQL"],
+    "benefits": ["Reduce repeated manual preparation and copying", "Make unstructured information easier to review and use", "Keep sensitive decisions within a defined human workflow"],
+    "process": ["Select one measurable task and review the data available", "Prototype prompts, inputs, outputs and fallback behavior", "Integrate with the application, test failure cases and monitor quality"],
+    "projects": ["AI Content Platform — transcription, AI conversations, structured content and dashboards", "Safety & Incident SaaS — AI risk analysis within a reporting workflow"],
+    "faqs": [["Do we need to rebuild our application to add AI?", "Not necessarily. A bounded feature can often be integrated through an existing API or backend after reviewing the architecture."], ["Can a person review results before they are used?", "Yes. Review and approval steps can be part of the workflow, especially for consequential output."], ["How do you choose an AI use case?", "We look for a repeatable task with clear inputs, a useful output and a way to judge quality."]],
+    "related": ["python-development", "api-integration", "custom-software-development"]
+  },
+  "chrome-extension-development": {
+    "name": "Chrome Extension Development", "title": "Custom Chrome Extension Development | EasyTechInfo", "description": "Build Chrome extensions for focused browser workflows, data capture and application integration using Manifest V3 and JavaScript. Talk to EasyTechInfo.",
+    "hero": "Browser tools that remove friction from everyday work.", "intro": "A useful extension stays close to the task people already perform in a browser. We design focused interfaces, permissions and integrations so a small tool can simplify a repeated workflow without asking for unnecessary access.",
+    "capabilities": ["Manifest V3 extension architecture", "Browser actions, content scripts and options interfaces", "Authentication and API-connected workflows", "Permission review and packaging for distribution"],
+    "technologies": ["Manifest V3", "JavaScript", "HTML and CSS", "REST APIs", "OAuth"],
+    "benefits": ["Put a frequent action where users already work", "Reduce switching between browser tabs and systems", "Keep extension scope and requested permissions understandable"],
+    "process": ["Define the browser context and minimum permissions", "Prototype the interaction and external data flow", "Build and test across target pages and browser states"],
+    "projects": ["NFC & QR Platform — account and scan workflows with Shopify integration; relevant as an example of connected web workflows, not an extension case study"],
+    "faqs": [["Can an extension connect to our internal application?", "Yes, when the application exposes suitable APIs and authentication. We define access rules before implementation."], ["Will the extension need access to every website?", "Usually not. Permissions should match the actual task and target sites."], ["Can you modernize an older extension?", "We can review its behavior and dependencies, then plan a Manifest V3 migration where feasible."]],
+    "related": ["api-integration", "web-development", "python-development"]
+  },
+  "custom-software-development": {
+    "name": "Custom Business Software", "title": "Custom Business Software Development | EasyTechInfo", "description": "Replace scattered manual processes with custom portals, dashboards, booking, inventory or CRM workflows. Plan business software with EasyTechInfo.",
+    "hero": "Software shaped around your operation, not a generic checklist.", "intro": "When spreadsheets and disconnected tools become the process, teams lose context and duplicate work. We map how information moves through your business, then build the smallest useful system for the people who use it every day.",
+    "capabilities": ["CRM and customer management workflows", "Booking, inventory and reporting tools", "Internal portals and role-based dashboards", "Data migration and third-party integrations"],
+    "technologies": ["Laravel", "PHP", "React", "MySQL", "REST APIs", "Docker"],
+    "benefits": ["Create one clear source for operational work", "Reduce repeated entry and missed handoffs", "Make information easier to find and act on"],
+    "process": ["Observe current steps, exceptions and reporting needs", "Prioritize a first workflow and define the data model", "Build with user feedback, migrate carefully and train the team"],
+    "projects": ["Compliance Platform — registration, dashboards, WooCommerce, CRM and affiliate workflows", "NFC & QR Platform — activation, accounts, scan analytics and Shopify integration"],
+    "faqs": [["Can we start with one department or workflow?", "Yes. A focused first release makes it easier to validate the process before connecting more teams."], ["Can you work with our existing data?", "Usually. We first assess its format, quality and ownership so a migration plan is realistic."], ["Do you build admin tools as well as customer-facing pages?", "Yes. Internal operations and customer journeys can be designed as one connected system."]],
+    "related": ["web-development", "api-integration", "saas-development"]
+  },
+  "wordpress-ecommerce": {
+    "name": "WordPress and Ecommerce", "title": "WordPress and Ecommerce Development | EasyTechInfo", "description": "Develop and improve WordPress, WooCommerce and Shopify-connected workflows, from content and checkout to memberships and integrations.",
+    "hero": "Commerce and content experiences that fit the business behind them.", "intro": "A store or content site has to be easy to manage as well as easy to use. We work with WordPress and commerce platforms to connect content, products, payments and operational systems without adding plugins or custom code where they do not earn their place.",
+    "capabilities": ["WordPress site and custom feature development", "WooCommerce checkout and membership workflows", "Shopify-connected account and product integrations", "Payment, CRM and marketing system connections"],
+    "technologies": ["WordPress", "WooCommerce", "Shopify APIs", "PHP", "JavaScript", "Stripe"],
+    "benefits": ["Give staff a workable publishing and product process", "Reduce manual transfers between store and back office", "Make buying and account journeys easier to complete"],
+    "process": ["Review content, catalog, checkout and fulfillment needs", "Choose platform features and integrations before custom work", "Test purchase, notification and administration paths"],
+    "projects": ["Compliance Platform — WooCommerce connected with registration, CRM and affiliate workflows", "NFC & QR Platform — Shopify integration with activation and account management"],
+    "faqs": [["Can you work on an existing WordPress site?", "Yes. We can assess its theme, plugins, hosting and update process before changing it."], ["Should we use WooCommerce or Shopify?", "That depends on catalog, content, fulfillment, integrations and who maintains the store. We compare those needs first."], ["Can the store connect to a CRM?", "Often yes, through an available API or a carefully scoped integration."]],
+    "related": ["web-development", "api-integration", "custom-software-development"]
+  },
+  "api-integration": {
+    "name": "API and System Integration", "title": "API Development and System Integration | EasyTechInfo", "description": "Connect applications, payments, messaging and business data with secure REST APIs, webhooks and third-party integrations from EasyTechInfo.",
+    "hero": "Make separate systems work as one useful workflow.", "intro": "An integration succeeds when data arrives in the right shape, at the right time, and failures are visible. We build APIs and connect services with attention to authentication, retries, validation and the people who depend on the resulting process.",
+    "capabilities": ["REST API design and implementation", "Payments, messaging and Google API connections", "OAuth authentication and webhook handling", "Data synchronization between business systems"],
+    "technologies": ["REST APIs", "Laravel", "OAuth", "Webhooks", "Stripe", "Twilio"],
+    "benefits": ["Reduce duplicate entry between applications", "Keep customer and operational data more consistent", "Make integration failures easier to detect and resolve"],
+    "process": ["Document source systems, ownership and required data", "Define contracts, security and error behavior", "Test normal and failed transactions before cutover"],
+    "projects": ["NFC & QR Platform — Shopify integration alongside activation and scan analytics", "Compliance Platform — WooCommerce, CRM and affiliate workflow connections"],
+    "faqs": [["Can you integrate with a service that has an API?", "Often yes. We review its documentation, access model, limits and the data your workflow needs."], ["What happens if one system is unavailable?", "The design should define retry, alerting or a manual recovery path according to the business impact."], ["Can you build an API for our own application?", "Yes. We can define endpoints, authentication and versioning around the intended clients."]],
+    "related": ["custom-software-development", "saas-development", "cloud-devops"]
+  },
+  "cloud-devops": {
+    "name": "Cloud, DevOps and Support", "title": "Cloud Deployment, DevOps and Application Support | EasyTechInfo", "description": "Prepare applications for dependable deployment with Linux, Docker, CI/CD, database work and ongoing technical support from EasyTechInfo.",
+    "hero": "A release process your team can understand and repeat.", "intro": "Deployment is part of the product experience. We help organize application configuration, environments and release steps so changes can move into production with less manual guesswork and a clearer path to recovery.",
+    "capabilities": ["Linux hosting and application deployment", "Docker environments and CI/CD workflows", "Database setup, migrations and operational checks", "Maintenance, troubleshooting and technical consulting"],
+    "technologies": ["Linux", "Docker", "GitHub Actions", "Apache", "Nginx", "MySQL"],
+    "benefits": ["Make releases more repeatable and reviewable", "Separate environment settings from application code", "Find deployment issues earlier and respond with context"],
+    "process": ["Review the current hosting, deployment and backup approach", "Document environment needs and automate suitable steps", "Test release and recovery procedures, then hand over runbooks"],
+    "projects": ["ToolPool.dev — Laravel, React and server-side rendering stack relevant to application deployment", "Safety & Incident SaaS — subscription and reporting platform requiring operational support"],
+    "faqs": [["Can you help with an application already in production?", "Yes. We start with its current deployment path, configuration and recurring issues."], ["Do we need Docker?", "Not always. We recommend it only when it makes local consistency or deployment easier for the team."], ["Can you set up continuous deployment?", "We can design a CI/CD workflow that fits the repository, hosting and approval steps."]],
+    "related": ["web-development", "saas-development", "api-integration"]
+  },
+  "python-development": {
+    "name": "Python Development", "title": "Python Development and Automation Services | EasyTechInfo", "description": "Build Python scripts, data processing workflows and Flask or FastAPI services to connect systems and reduce repetitive work. Discuss a focused project with EasyTechInfo.",
+    "hero": "Python tools that turn repeatable work into reliable steps.", "intro": "Python is useful when a team needs to process data, automate a repeated task or expose a focused backend service. We begin with the inputs, expected outputs and failure cases, then build a tool people can run and maintain without guessing what happened.",
+    "capabilities": ["Data processing and format conversion scripts", "Workflow and browser automation where appropriate", "Flask and FastAPI service endpoints", "Connections to external APIs and business systems"],
+    "technologies": ["Python", "Flask", "FastAPI", "REST APIs", "SQL", "Docker"],
+    "benefits": ["Spend less time repeating predictable data tasks", "Make processing rules explicit and testable", "Connect small automation tools to existing systems"],
+    "process": ["Collect example inputs and define expected results", "Build a small working path with error handling and logs", "Test edge cases, document operation and plan maintenance"],
+    "projects": ["AI Content Platform — transcription and structured content workflows relevant to automation", "Compliance Platform — registration and reporting workflows that illustrate business process needs"],
+    "faqs": [["Can you automate a spreadsheet-based task?", "Often. We first inspect the data structure, exceptions and how the output will be reviewed."], ["When should we use a script instead of a web app?", "A script can suit a bounded internal task; a web interface becomes useful when multiple people need access, review or reporting."], ["Can Python connect to an existing PHP application?", "Yes, usually through an API, queue or data exchange designed for the task."]],
+    "related": ["ai-automation", "api-integration", "chrome-extension-development"]
+  }
+}

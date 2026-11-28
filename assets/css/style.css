@@ -275,7 +275,7 @@ p { margin: 0 0 1.25rem; }
   var(--navy-950); }
 .hero::before { opacity: .72; }
 .hero-grid { grid-template-columns: 1.15fr .85fr; }
-.hero h1 { max-width: 12ch; font-size: clamp(3rem,6vw,5.3rem); }
+.hero h1 { max-width: none; font-size: clamp(2.8rem,4.1vw,4rem); font-weight: 800; line-height: 1.1; letter-spacing: -.02em; }
 .hero h1 span { background-image: linear-gradient(90deg,#ff7a2a,#f14f9a,#8b70ff,#35c9e8); }
 .hero-visual { min-height: 510px; }
 .hero-visual .code-window { inset: 10% 0 auto 0; min-height: 360px; padding-top: 6.5rem; background: linear-gradient(145deg,rgba(20,25,52,.97),rgba(13,29,49,.96)); border-color: rgba(139,112,255,.32); box-shadow: 0 35px 90px rgba(0,0,0,.42), 35px -25px 80px rgba(139,112,255,.12); transform: none; }
